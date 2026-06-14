@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCI802 · ICT &amp; Research Methodology — Flashcards</title>
+  <meta name="description" content="Spaced-repetition flashcards for SCI802: ICT and Research Methodology (FULAFIA PG)." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,440..620&family=Inter:wght@400;500;600&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="rail">
+      <div class="brand">
+        <span class="code">SCI 802</span>
+        <div>
+          <h1>ICT &amp; Research<br />Methodology</h1>
+          <p class="sub">Spaced-repetition study deck · FULAFIA PG</p>
+        </div>
+      </div>
+
+      <section class="panel summary" aria-label="Overall progress">
+        <div class="ringwrap">
+          <svg class="ring" viewBox="0 0 80 80" aria-hidden="true">
+            <circle class="track" cx="40" cy="40" r="33" fill="none" stroke-width="7" />
+            <circle class="fill" id="ringFill" cx="40" cy="40" r="33" fill="none"
+                    stroke-width="7" stroke-linecap="round"
+                    transform="rotate(-90 40 40)" stroke-dasharray="207.3" stroke-dashoffset="207.3" />
+            <text id="ringPct" x="40" y="39" text-anchor="middle">0%</text>
+            <text class="pct-label" x="40" y="52" text-anchor="middle">mastered</text>
+          </svg>
+          <div class="counts">
+            <div class="row due"><span>Due now</span><b id="cDue">0</b></div>
+            <div class="row new"><span>New</span><b id="cNew">0</b></div>
+            <div class="row"><span>Learning</span><b id="cLearning">0</b></div>
+            <div class="row"><span>Mastered</span><b id="cMastered">0</b></div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="panel modules" aria-label="Modules">
+        <div class="head">Syllabus</div>
+        <div class="scroll" id="moduleList"></div>
+      </nav>
+
+      <div class="rail-actions">
+        <button class="ghost-btn" id="btnShuffle" title="Shuffle the current queue">Shuffle</button>
+        <button class="ghost-btn" id="btnReset" title="Erase all progress">Reset progress</button>
+      </div>
+    </aside>
+
+    <!-- ============ STAGE ============ -->
+    <main class="stage">
+      <div class="stage-head">
+        <div class="scope">
+          <small id="scopeKicker">Studying</small>
+          <span id="scopeName">All modules</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="queuepos" id="queuePos"></span>
+          <button class="theme-toggle" id="btnTheme" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <svg class="icon" id="themeIcon" viewBox="0 0 24 24"></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="studyArea">
+        <div class="cardwrap">
+          <div class="card" id="card" role="button" tabindex="0" aria-label="Flashcard — press space to reveal answer">
+            <div class="face front">
+              <span class="tab"><span class="dot"></span><span id="frontModule">Module</span></span>
+              <div class="qlabel">Question</div>
+              <div class="text" id="frontText">—</div>
+              <div class="hint">Tap the card or press <strong>Space</strong> to reveal</div>
+            </div>
+            <div class="face back">
+              <span class="tab"><span class="dot"></span><span id="backModule">Module</span></span>
+              <div class="alabel">Answer</div>
+              <div class="face-inner"><div class="text" id="backText">—</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls" id="controls">
+          <button class="flip-cta" id="flipCta">Show answer</button>
+          <div class="ratings" id="ratings" hidden>
+            <button class="rate again" data-q="again"><span class="key">1</span><span class="lbl">Again</span><span class="ivl" data-ivl="again">—</span></button>
+            <button class="rate hard"  data-q="hard"><span class="key">2</span><span class="lbl">Hard</span><span class="ivl" data-ivl="hard">—</span></button>
+            <button class="rate good"  data-q="good"><span class="key">3</span><span class="lbl">Good</span><span class="ivl" data-ivl="good">—</span></button>
+            <button class="rate easy"  data-q="easy"><span class="key">4</span><span class="lbl">Easy</span><span class="ivl" data-ivl="easy">—</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- empty / all-caught-up -->
+      <div class="empty" id="emptyState" hidden>
+        <div class="mark">
+          <svg class="icon" viewBox="0 0 24 24" style="width:26px;height:26px;"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h2 id="emptyTitle">All caught up</h2>
+        <p id="emptyMsg">No cards are due in this scope right now. Come back later, switch modules, or review ahead.</p>
+        <button class="ghost-btn" id="btnReviewAhead">Review ahead anyway</button>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
